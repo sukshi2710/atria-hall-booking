@@ -6,7 +6,7 @@ from typing import Literal
 class BookingCreate(BaseModel):
     faculty_name: str
     email: EmailStr
-    venue: Literal["Seminar Hall", "Placement Hall"]  # Ensure exact name match
+    venue: Literal["Seminar Hall", "Placement Hall", "Auditorium"]  # Ensure exact name match
     department: str
     event_details: str
     start_datetime: datetime
@@ -15,7 +15,7 @@ class BookingCreate(BaseModel):
     
     @field_validator("venue")
     def validate_venue(cls, v):
-        allowed = ["Seminar Hall", "Placement Hall"]
+        allowed = ["Seminar Hall", "Placement Hall", "Auditorium"]
         if v not in allowed:
             raise ValueError(f"Venue must be one of {allowed}")
         return v
